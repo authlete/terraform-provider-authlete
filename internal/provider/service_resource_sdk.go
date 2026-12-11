@@ -83,6 +83,7 @@ func (r *ServiceResourceModel) RefreshFromSharedService(ctx context.Context, res
 		r.CimdQueryPermitted = types.BoolPointerValue(resp.CimdQueryPermitted)
 		r.ClaimShortcutRestrictive = types.BoolPointerValue(resp.ClaimShortcutRestrictive)
 		r.ClientAssertionAudRestrictedToIssuer = types.BoolPointerValue(resp.ClientAssertionAudRestrictedToIssuer)
+		r.ClientAssertionSignAlgOptional = types.BoolPointerValue(resp.ClientAssertionSignAlgOptional)
 		if resp.ClientAttesterRoots != nil {
 			r.ClientAttesterRoots = make([]types.String, 0, len(resp.ClientAttesterRoots))
 			for _, v := range resp.ClientAttesterRoots {
@@ -281,6 +282,14 @@ func (r *ServiceResourceModel) RefreshFromSharedService(ctx context.Context, res
 		r.PolicyURI = types.StringPointerValue(resp.PolicyURI)
 		r.PreAuthorizedGrantAnonymousAccessSupported = types.BoolPointerValue(resp.PreAuthorizedGrantAnonymousAccessSupported)
 		r.PredefinedTransformedClaims = types.StringPointerValue(resp.PredefinedTransformedClaims)
+		if resp.ProtectedResources != nil {
+			r.ProtectedResources = make([]types.String, 0, len(resp.ProtectedResources))
+			for _, v := range resp.ProtectedResources {
+				r.ProtectedResources = append(r.ProtectedResources, types.StringValue(v))
+			}
+		} else {
+			r.ProtectedResources = nil
+		}
 		r.PushedAuthReqDuration = types.Int64PointerValue(resp.PushedAuthReqDuration)
 		r.PushedAuthReqEndpoint = types.StringPointerValue(resp.PushedAuthReqEndpoint)
 		r.RefreshTokenDuration = types.Int64PointerValue(resp.RefreshTokenDuration)
@@ -1670,6 +1679,19 @@ func (r *ServiceResourceModel) ToSharedServiceInput(ctx context.Context) (*share
 	} else {
 		returnFullPayload = nil
 	}
+	var protectedResources []string
+	if r.ProtectedResources != nil {
+		protectedResources = make([]string, 0, len(r.ProtectedResources))
+		for protectedResourcesIndex := range r.ProtectedResources {
+			protectedResources = append(protectedResources, r.ProtectedResources[protectedResourcesIndex].ValueString())
+		}
+	}
+	clientAssertionSignAlgOptional := new(bool)
+	if !r.ClientAssertionSignAlgOptional.IsUnknown() && !r.ClientAssertionSignAlgOptional.IsNull() {
+		*clientAssertionSignAlgOptional = r.ClientAssertionSignAlgOptional.ValueBool()
+	} else {
+		clientAssertionSignAlgOptional = nil
+	}
 	var supportedDocumentsCheckMethods []string
 	if r.SupportedDocumentsCheckMethods != nil {
 		supportedDocumentsCheckMethods = make([]string, 0, len(r.SupportedDocumentsCheckMethods))
@@ -2171,6 +2193,8 @@ func (r *ServiceResourceModel) ToSharedServiceInput(ctx context.Context) (*share
 		OpenidDroppedOnRefreshWithoutOfflineAccess:  openidDroppedOnRefreshWithoutOfflineAccess,
 		IDTokenDroppedOnIssueWithoutOpenid:          idTokenDroppedOnIssueWithoutOpenid,
 		ReturnFullPayload:                           returnFullPayload,
+		ProtectedResources:                          protectedResources,
+		ClientAssertionSignAlgOptional:              clientAssertionSignAlgOptional,
 		SupportedDocumentsCheckMethods:              supportedDocumentsCheckMethods,
 		RsResponseSigned:                            rsResponseSigned,
 		CnonceDuration:                              cnonceDuration,
