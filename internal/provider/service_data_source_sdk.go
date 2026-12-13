@@ -83,6 +83,7 @@ func (r *ServiceDataSourceModel) RefreshFromSharedService(ctx context.Context, r
 		r.CimdQueryPermitted = types.BoolPointerValue(resp.CimdQueryPermitted)
 		r.ClaimShortcutRestrictive = types.BoolPointerValue(resp.ClaimShortcutRestrictive)
 		r.ClientAssertionAudRestrictedToIssuer = types.BoolPointerValue(resp.ClientAssertionAudRestrictedToIssuer)
+		r.ClientAssertionSignAlgOptional = types.BoolPointerValue(resp.ClientAssertionSignAlgOptional)
 		if resp.ClientAttesterRoots != nil {
 			r.ClientAttesterRoots = make([]types.String, 0, len(resp.ClientAttesterRoots))
 			for _, v := range resp.ClientAttesterRoots {
@@ -281,6 +282,14 @@ func (r *ServiceDataSourceModel) RefreshFromSharedService(ctx context.Context, r
 		r.PolicyURI = types.StringPointerValue(resp.PolicyURI)
 		r.PreAuthorizedGrantAnonymousAccessSupported = types.BoolPointerValue(resp.PreAuthorizedGrantAnonymousAccessSupported)
 		r.PredefinedTransformedClaims = types.StringPointerValue(resp.PredefinedTransformedClaims)
+		if resp.ProtectedResources != nil {
+			r.ProtectedResources = make([]types.String, 0, len(resp.ProtectedResources))
+			for _, v := range resp.ProtectedResources {
+				r.ProtectedResources = append(r.ProtectedResources, types.StringValue(v))
+			}
+		} else {
+			r.ProtectedResources = nil
+		}
 		r.PushedAuthReqDuration = types.Int64PointerValue(resp.PushedAuthReqDuration)
 		r.PushedAuthReqEndpoint = types.StringPointerValue(resp.PushedAuthReqEndpoint)
 		r.RefreshTokenDuration = types.Int64PointerValue(resp.RefreshTokenDuration)

@@ -65,6 +65,7 @@ type ServiceDataSourceModel struct {
 	CimdQueryPermitted                          types.Bool                        `tfsdk:"cimd_query_permitted"`
 	ClaimShortcutRestrictive                    types.Bool                        `tfsdk:"claim_shortcut_restrictive"`
 	ClientAssertionAudRestrictedToIssuer        types.Bool                        `tfsdk:"client_assertion_aud_restricted_to_issuer"`
+	ClientAssertionSignAlgOptional              types.Bool                        `tfsdk:"client_assertion_sign_alg_optional"`
 	ClientAttesterRoots                         []types.String                    `tfsdk:"client_attester_roots"`
 	ClientAttesterRootsEnabled                  types.Bool                        `tfsdk:"client_attester_roots_enabled"`
 	ClientAttesterRootsOnly                     types.Bool                        `tfsdk:"client_attester_roots_only"`
@@ -150,6 +151,7 @@ type ServiceDataSourceModel struct {
 	PolicyURI                                   types.String                      `tfsdk:"policy_uri"`
 	PreAuthorizedGrantAnonymousAccessSupported  types.Bool                        `tfsdk:"pre_authorized_grant_anonymous_access_supported"`
 	PredefinedTransformedClaims                 types.String                      `tfsdk:"predefined_transformed_claims"`
+	ProtectedResources                          []types.String                    `tfsdk:"protected_resources"`
 	PushedAuthReqDuration                       types.Int64                       `tfsdk:"pushed_auth_req_duration"`
 	PushedAuthReqEndpoint                       types.String                      `tfsdk:"pushed_auth_req_endpoint"`
 	RefreshTokenDuration                        types.Int64                       `tfsdk:"refresh_token_duration"`
@@ -419,6 +421,10 @@ func (r *ServiceDataSource) Schema(ctx context.Context, req datasource.SchemaReq
 			"client_assertion_aud_restricted_to_issuer": schema.BoolAttribute{
 				Computed:    true,
 				Description: `The flag indicating whether the audience of client assertion JWTs must match the issuer identifier of this service.`,
+			},
+			"client_assertion_sign_alg_optional": schema.BoolAttribute{
+				Computed:    true,
+				Description: `The flag indicating whether the signature algorithm of client assertions is optional, that is, whether a client may omit the ` + "`" + `token_endpoint_auth_signing_alg` + "`" + ` client metadata.`,
 			},
 			"client_attester_roots": schema.ListAttribute{
 				Computed:    true,
@@ -986,6 +992,11 @@ func (r *ServiceDataSource) Schema(ctx context.Context, req datasource.SchemaReq
 			"predefined_transformed_claims": schema.StringAttribute{
 				Computed:    true,
 				Description: `The transformed claims predefined by this service in JSON format. This property corresponds to the ` + "`" + `transformed_claims_predefined` + "`" + ` server metadata.`,
+			},
+			"protected_resources": schema.ListAttribute{
+				Computed:    true,
+				ElementType: types.StringType,
+				Description: `The resource identifiers of the protected resources that can be used with this authorization server. This property corresponds to the ` + "`" + `protected_resources` + "`" + ` server metadata defined in [RFC 9728 OAuth 2.0 Protected Resource Metadata, Section 4](https://www.rfc-editor.org/rfc/rfc9728.html#section-4).`,
 			},
 			"pushed_auth_req_duration": schema.Int64Attribute{
 				Computed:    true,
