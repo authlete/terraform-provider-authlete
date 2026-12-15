@@ -892,6 +892,12 @@ type Service struct {
 	// The flag indicating whether the `/auth/authorization`, `/auth/token/get/list` and `/client/authorization/get/list` APIs return full representations of the service and its clients.
 	//
 	ReturnFullPayload *bool `json:"returnFullPayload,omitzero"`
+	// The resource identifiers of the protected resources that can be used with this authorization server. This property corresponds to the `protected_resources` server metadata defined in [RFC 9728 OAuth 2.0 Protected Resource Metadata, Section 4](https://www.rfc-editor.org/rfc/rfc9728.html#section-4).
+	//
+	ProtectedResources []string `json:"protectedResources,omitzero"`
+	// The flag indicating whether the signature algorithm of client assertions is optional, that is, whether a client may omit the `token_endpoint_auth_signing_alg` client metadata.
+	//
+	ClientAssertionSignAlgOptional *bool `json:"clientAssertionSignAlgOptional,omitzero"`
 	// Supported document check methods. This property corresponds to the `documents_check_methods_supported` server metadata which was added by the fourth implementer's draft of OpenID Connect for Identity Assurance 1.0.
 	//
 	SupportedDocumentsCheckMethods []string `json:"supportedDocumentsCheckMethods,omitzero"`
@@ -2150,6 +2156,20 @@ func (s *Service) GetReturnFullPayload() *bool {
 	return s.ReturnFullPayload
 }
 
+func (s *Service) GetProtectedResources() []string {
+	if s == nil {
+		return nil
+	}
+	return s.ProtectedResources
+}
+
+func (s *Service) GetClientAssertionSignAlgOptional() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.ClientAssertionSignAlgOptional
+}
+
 func (s *Service) GetSupportedDocumentsCheckMethods() []string {
 	if s == nil {
 		return nil
@@ -2974,6 +2994,12 @@ type ServiceInput struct {
 	// The flag indicating whether the `/auth/authorization`, `/auth/token/get/list` and `/client/authorization/get/list` APIs return full representations of the service and its clients.
 	//
 	ReturnFullPayload *bool `json:"returnFullPayload,omitzero" form:"name=returnFullPayload"`
+	// The resource identifiers of the protected resources that can be used with this authorization server. This property corresponds to the `protected_resources` server metadata defined in [RFC 9728 OAuth 2.0 Protected Resource Metadata, Section 4](https://www.rfc-editor.org/rfc/rfc9728.html#section-4).
+	//
+	ProtectedResources []string `json:"protectedResources,omitzero" form:"name=protectedResources"`
+	// The flag indicating whether the signature algorithm of client assertions is optional, that is, whether a client may omit the `token_endpoint_auth_signing_alg` client metadata.
+	//
+	ClientAssertionSignAlgOptional *bool `json:"clientAssertionSignAlgOptional,omitzero" form:"name=clientAssertionSignAlgOptional"`
 	// Supported document check methods. This property corresponds to the `documents_check_methods_supported` server metadata which was added by the fourth implementer's draft of OpenID Connect for Identity Assurance 1.0.
 	//
 	SupportedDocumentsCheckMethods []string `json:"supportedDocumentsCheckMethods,omitzero" form:"name=supportedDocumentsCheckMethods"`
@@ -4083,6 +4109,20 @@ func (s *ServiceInput) GetReturnFullPayload() *bool {
 		return nil
 	}
 	return s.ReturnFullPayload
+}
+
+func (s *ServiceInput) GetProtectedResources() []string {
+	if s == nil {
+		return nil
+	}
+	return s.ProtectedResources
+}
+
+func (s *ServiceInput) GetClientAssertionSignAlgOptional() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.ClientAssertionSignAlgOptional
 }
 
 func (s *ServiceInput) GetSupportedDocumentsCheckMethods() []string {
