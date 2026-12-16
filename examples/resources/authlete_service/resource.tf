@@ -41,6 +41,7 @@ resource "authlete_service" "my_service" {
   cimd_query_permitted                      = true
   claim_shortcut_restrictive                = false
   client_assertion_aud_restricted_to_issuer = false
+  client_assertion_sign_alg_optional        = true
   client_attester_roots = [
     "..."
   ]
@@ -153,29 +154,32 @@ resource "authlete_service" "my_service" {
   policy_uri                                       = "https://hateful-polyester.org/"
   pre_authorized_grant_anonymous_access_supported  = false
   predefined_transformed_claims                    = "...my_predefined_transformed_claims..."
-  pushed_auth_req_duration                         = 10
-  pushed_auth_req_endpoint                         = "https://edible-topsail.org/"
-  refresh_token_duration                           = 0
-  refresh_token_duration_kept                      = true
-  refresh_token_duration_reset                     = false
-  refresh_token_idempotent                         = false
-  refresh_token_kept                               = false
-  registration_endpoint                            = "https://edible-reasoning.net/"
-  registration_management_endpoint                 = "https://corrupt-brief.info"
-  request_object_audience_checked                  = false
-  request_object_encryption_alg_match_required     = true
-  request_object_encryption_enc_match_required     = false
-  request_object_required                          = true
-  resource_signature_key_id                        = "...my_resource_signature_key_id..."
-  return_full_payload                              = false
-  revocation_endpoint                              = "https://true-planula.biz"
-  rs_response_signed                               = true
-  scope_required                                   = false
-  server_url                                       = "https://login.authlete.com"
-  service_documentation                            = "https://shrill-noon.name"
-  service_name                                     = "...my_service_name..."
-  signed_jwks_uri                                  = "...my_signed_jwks_uri..."
-  single_access_token_per_subject                  = true
+  protected_resources = [
+    "..."
+  ]
+  pushed_auth_req_duration                     = 10
+  pushed_auth_req_endpoint                     = "https://edible-topsail.org/"
+  refresh_token_duration                       = 0
+  refresh_token_duration_kept                  = true
+  refresh_token_duration_reset                 = false
+  refresh_token_idempotent                     = false
+  refresh_token_kept                           = false
+  registration_endpoint                        = "https://edible-reasoning.net/"
+  registration_management_endpoint             = "https://corrupt-brief.info"
+  request_object_audience_checked              = false
+  request_object_encryption_alg_match_required = true
+  request_object_encryption_enc_match_required = false
+  request_object_required                      = true
+  resource_signature_key_id                    = "...my_resource_signature_key_id..."
+  return_full_payload                          = false
+  revocation_endpoint                          = "https://true-planula.biz"
+  rs_response_signed                           = true
+  scope_required                               = false
+  server_url                                   = "https://login.authlete.com"
+  service_documentation                        = "https://shrill-noon.name"
+  service_name                                 = "...my_service_name..."
+  signed_jwks_uri                              = "...my_signed_jwks_uri..."
+  single_access_token_per_subject              = true
   supported_acrs = [
     "..."
   ]
